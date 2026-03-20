@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Fitness Plan - 4 Weeks</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: white;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .week-section {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .main-title {
+            text-align: center;
+            font-size: 5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #7b2cbf, #ff006e, #ffbe0b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .week-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #7dd3c0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .week-title::after {
+            content: '';
+            display: block;
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #7dd3c0, transparent);
+            margin: 15px auto 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #5a9e8e, #3d7068);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        thead th {
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        thead th:first-child { border-top-left-radius: 15px; }
+        thead th:last-child { border-top-right-radius: 15px; }
+        
+        tbody tr {
+            background: linear-gradient(135deg, #456d63, #2d4b44);
+            transition: all 0.3s ease;
+        }
+        
+        tbody tr:hover {
+            background: linear-gradient(135deg, #5a8876, #3d5f55);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        tbody td {
+            padding: 25px 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            vertical-align: middle;
+        }
+        
+        tbody tr:last-child td:first-child { border-bottom-left-radius: 15px; }
+        tbody tr:last-child td:last-child { border-bottom-right-radius: 15px; }
+        
+        .workout-title {
+            font-weight: 800;
+            font-size: 1.1em;
+            color: #00d4ff;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .workout-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .workout-list li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .workout-list li::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #7dd3c0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .date-cell { font-weight: 600; font-size: 1em; line-height: 1.6; }
+        .intensity-cell { font-weight: 700; font-size: 1.1em; color: #ffbe0b; }
+        .duration-cell { font-weight: 600; font-size: 1em; line-height: 1.6; }
+        .heart-rate-cell { min-height: 60px; background: rgba(255, 255, 255, 0.05); }
+        
+        .decorator {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .decorator-1 {
+            top: 10%;
+            left: 5%;
+            background: #00d4ff;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .decorator-2 {
+            top: 50%;
+            right: 5%;
+            background: #7b2cbf;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+        
+        .decorator-3 {
+            bottom: 10%;
+            left: 50%;
+            background: #ff006e;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+        
+        @media print {
+            body { background: white; color: black; }
+            .week-section {
+                page-break-after: always;
+                box-shadow: none;
+                border: 2px solid #333;
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorator decorator-1"></div>
+    <div class="decorator decorator-2"></div>
+    <div class="decorator decorator-3"></div>
+    
+    <div class="container">
+        <!-- WEEK 1 -->
+        <div class="week-section">
+            <h1 class="main-title">PHYSICAL FITNESS PLAN</h1>
+            <h2 class="week-title">Week 1</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>INITIAL STAGE<br>WORKOUT</th>
+                        <th>EXERCISE<br>FREQUENCY W-1</th>
+                        <th>EXERCISE INTENSITY:<br>50% - 60%</th>
+                        <th>EXERCISE<br>DURATION</th>
+                        <th>HEART RATE<br>(AFTER WORKOUT)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="workout-title">CARDIO-HIIT</div>
+                            <ul class="workout-list">
+                                <li>BRISK WALKING</li>
+                                <li>BUTT KICKS</li>
+                                <li>SKATER JUMPS</li>
+                                <li>STEP-UP JUMPS</li>
+                            </ul>
+                        </td>
+                        <td class="date-cell">FRIDAY, MARCH<br>20, 2026</td>
+                        <td class="intensity-cell">137 BPM -<br>150 BPM</td>
+                        <td class="duration-cell">1 HOUR AND<br>30 MINS</td>
+                        <td class="heart-rate-cell"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="workout-title">CORE</div>
+                            <ul class="workout-list">
+                                <li>MOUNTAIN CLIMBERS</li>
+                                <li>BICYCLE CRUNCH</li>
+                                <li>RUSSIAN TWISTS</li>
+                                <li>REVERSE CRUNCH</li>
+                                <li>SUPERMAN HOLD</li>
+                            </ul>
+                        </td>
+                        <td class="date-cell">MONDAY, MARCH<br>23, 2026</td>
+                        <td class="intensity-cell">137 BPM -<br>150 BPM</td>
+                        <td class="duration-cell">1 HOUR</td>
+                        <td class="heart-rate-cell"></td>
+                    </tr>
+                    <tr>
+                        <td><div class="workout-title">JOGGING</div></td>
+                        <td class="date-cell">TUESDAY, MARCH<br>24, 2026</td>
+                        <td class="intensity-cell">137 BPM -<br>150 BPM</td>
+                        <td class="duration-cell">1 HOUR</td>
+                        <td class="heart-rate-cell"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="workout-title">CARDIO-HIIT</div>
+                            <ul class="workout-list">
+                                <li>BRISK WALKING</li>
+                                <li>BUTT KICKS</li>
+                                <li>SKATER JUMPS</li>
+                                <li>STEP-UP JUMPS</li>
+                            </ul>
+                        </td>
+                        <td class="date-cell">WEDNESDAY,<br>MARCH 25, 2026</td>
+                        <td class="intensity-cell">137 BPM -<br>150 BPM</td>
+                        <td class="duration-cell">1 HOUR AND<br>30 MINS</td>
+                        <td class="heart-rate-cell"></td>
+                    </tr>
+                    <tr>
+                        <td><div class="workout-title">JOGGING</div></td>
+                        <td class="date-cell">THURSDAY, MARCH<br>26, 2026</td>
+                        <td class="intensity-cell">137 BPM -<br>150 BPM</td>
+                        <td class="duration-cell">1 HOUR</td>
+                        <td class="heart-rate-cell"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Repeat for Week 2, 3, 4 with appropriate content -->
+
+    </div>
+</body>
+</html>
